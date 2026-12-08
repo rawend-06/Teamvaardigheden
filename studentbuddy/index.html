@@ -5,17 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudentBuddy | Team Big-5</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <header class="hero">
         <nav class="navbar">
             <a class="logo" href="#home">StudentBuddy</a>
-            <div class="nav-links">
-                <a href="tips.html">Studietips</a>
-                <a href="taken.html">Takenlijst</a>
-                <a href="ontspanning.html">Ontspanning</a>
-                <a href="#team">Team</a>
-                <a href="#scrum">Scrum</a>
+            <div class="nav-links" id="menu"><a href="tips.html">Studietips</a><a href="taken.html">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a><a href="#team">Team</a><a href="#scrum">Scrum</a></div>
+            <div class="nav-actions">
+                <button class="icon-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema" aria-pressed="false">🌙</button>
+                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">☰</button>
             </div>
         </nav>
 
@@ -51,6 +50,32 @@
                     <p>Oefeningen die studenten helpen om even tot rust te komen.</p>
                     <a class="card-link" href="ontspanning.html">Ontspan even →</a>
                 </article>
+                <article class="card">
+                    <div class="icon">🍅</div>
+                    <h3>Pomodoro-timer</h3>
+                    <p>Studeer gefocust in blokken van 25 minuten met telkens 5 minuten pauze.</p>
+                    <a class="card-link" href="pomodoro.html">Start een blok →</a>
+                </article>
+                <article class="card">
+                    <div class="icon">✉️</div>
+                    <h3>Contact</h3>
+                    <p>Heb je feedback of een vraag? Stuur een bericht naar het team.</p>
+                    <a class="card-link" href="contact.html">Stuur een bericht →</a>
+                </article>
+                <article class="card">
+                    <div class="icon">💡</div>
+                    <h3>Motivatie</h3>
+                    <p>Even een duwtje in de rug nodig? Lees hieronder een motiverende quote.</p>
+                    <a class="card-link" href="#quote">Naar de quote →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="quote" style="padding-top:0">
+            <div class="content-panel quote-card">
+                <p class="eyebrow">MOTIVATIE</p>
+                <blockquote id="quoteTekst">“Elke stap telt.”</blockquote>
+                <button class="btn" id="quoteKnop" type="button">Nieuwe quote</button>
             </div>
         </section>
 
@@ -65,7 +90,7 @@
                     <li>Elke sprint minstens één bruikbaar increment opleveren.</li>
                     <li>User stories voorzien van minstens twee acceptatiecriteria.</li>
                     <li>Na elke sprint een review en retrospective houden.</li>
-                    <li>Extra functies pas bouwen wanneer het MVP klaar is.</li>
+                    <li>Extra's van de klant (quote, dark mode, contactformulier, deadlines en pomodoro-timer) bouwen nadat het MVP klaar is.</li>
                 </ul>
             </div>
         </section>
@@ -156,5 +181,6 @@
         <a class="logo footer-logo" href="#home">StudentBuddy</a>
         <p>Team Big-5 · Simulatieproject 2026</p>
     </footer>
+    <script src="js/quote.js"></script>
 </body>
 </html>

@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hou overzicht | StudentBuddy</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/theme.js"></script>
 </head>
 <body>
     <header class="hero small">
         <nav class="navbar">
             <a class="logo" href="index.html">StudentBuddy</a>
-            <div class="nav-links"><a href="index.html">Start</a><a href="tips.html">Studietips</a><a href="taken.html" class="active">Takenlijst</a><a href="ontspanning.html">Ontspanning</a></div>
+            <div class="nav-links" id="menu"><a href="index.html">Start</a><a href="tips.html">Studietips</a><a href="taken.html" class="active">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a></div>
+            <div class="nav-actions">
+                <button class="icon-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema" aria-pressed="false">🌙</button>
+                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">☰</button>
+            </div>
         </nav>
         <div class="hero-content">
             <p class="eyebrow">02 · TAKENLIJST</p>
@@ -22,6 +27,7 @@
         <section class="section">
             <div class="task-form">
                 <input type="text" id="nieuw" placeholder="Wat moet je nog doen?" maxlength="120" aria-label="Nieuwe taak">
+                <label class="date-field"><span>Deadline (optioneel)</span><input type="date" id="deadline"></label>
                 <button class="btn" id="add">Toevoegen</button>
             </div>
             <p class="error" id="err" role="alert"></p>
@@ -29,6 +35,12 @@
                 <button class="chip active" data-f="alle">Alle</button>
                 <button class="chip" data-f="open">Open</button>
                 <button class="chip" data-f="klaar">Afgewerkt</button>
+            </div>
+            <div class="sort-row"><span class="count" style="margin:0">Sorteren:</span>
+                <div class="filters" role="group" aria-label="Sorteer taken">
+                    <button class="chip active" data-s="id">Toegevoegd</button>
+                    <button class="chip" data-s="deadline">Op deadline</button>
+                </div>
             </div>
             <p class="count" id="teller" aria-live="polite"></p>
             <ul class="task-list" id="lijst"></ul>
