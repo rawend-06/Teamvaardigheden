@@ -402,5 +402,5 @@ footer p {
  .js .nav-links.open{display:flex}
  .nav-links a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.25)}
  .task-form{flex-direction:column;align-items:stretch}
- .task-form #nieuw{flex:none} /* anders wordt het invoerveld 240px hoog op smartphone */
+ .task-form #nieuw{flex:none}
 }

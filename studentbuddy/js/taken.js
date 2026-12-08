@@ -1,21 +1,14 @@
-// Takenlijst (US4) met deadline (US9)
-// Taken worden bewaard in localStorage, zodat de lijst blijft staan na het herladen.
-
 const OPSLAG_SLEUTEL = 'studentbuddy-taken';
 
-// Elke taak ziet er zo uit: { id, tekst, klaar, deadline }
-// deadline is een datum als tekst (bv. '2026-12-13') of '' als er geen is.
 let taken = laadTaken();
-let huidigeFilter = 'alle';    // 'alle', 'open' of 'klaar'
-let huidigeSortering = 'id';   // 'id' (volgorde van toevoegen) of 'deadline'
+let huidigeFilter = 'alle';
+let huidigeSortering = 'id';
 
 const lijst = document.getElementById('lijst');
 const taakInvoer = document.getElementById('nieuw');
 const deadlineInvoer = document.getElementById('deadline');
 const foutmelding = document.getElementById('err');
 const teller = document.getElementById('teller');
-
-// ---------- Opslag ----------
 
 function laadTaken() {
   try {
@@ -29,13 +22,11 @@ function bewaarTaken() {
   try {
     localStorage.setItem(OPSLAG_SLEUTEL, JSON.stringify(taken));
   } catch (e) {
-    // Opslaan lukt niet (bv. privévenster): de lijst werkt wel tot je de pagina sluit.
+    // opslaan lukt niet, bv. in een privévenster
   }
 }
 
-// ---------- Datums ----------
-
-// De datum van vandaag als 'JJJJ-MM-DD', in dezelfde vorm als het datumveld.
+// zelfde vorm als het datumveld: JJJJ-MM-DD
 function vandaag() {
   const nu = new Date();
   const maand = String(nu.getMonth() + 1).padStart(2, '0');
@@ -43,7 +34,6 @@ function vandaag() {
   return nu.getFullYear() + '-' + maand + '-' + dag;
 }
 
-// '2026-12-13' wordt '13 dec. 2026'
 function leesbareDatum(isoDatum) {
   const [jaar, maand, dag] = isoDatum.split('-').map(Number);
   return new Date(jaar, maand - 1, dag).toLocaleDateString('nl-BE', {
@@ -53,12 +43,9 @@ function leesbareDatum(isoDatum) {
   });
 }
 
-// Een open taak waarvan de deadline voorbij is.
 function isVerlopen(taak) {
   return !taak.klaar && Boolean(taak.deadline) && taak.deadline < vandaag();
 }
-
-// ---------- Filteren en sorteren ----------
 
 function zichtbareTaken() {
   let resultaat = taken.filter(function (taak) {
@@ -68,7 +55,7 @@ function zichtbareTaken() {
   });
 
   if (huidigeSortering === 'deadline') {
-    // Taken zonder deadline komen achteraan.
+    // taken zonder deadline achteraan
     const sleutel = function (taak) { return taak.deadline || '9999-99-99'; };
     resultaat = resultaat.slice().sort(function (a, b) {
       return sleutel(a).localeCompare(sleutel(b));
@@ -76,8 +63,6 @@ function zichtbareTaken() {
   }
   return resultaat;
 }
-
-// ---------- Tonen ----------
 
 function maakTaakElement(taak) {
   const item = document.createElement('li');
@@ -164,8 +149,6 @@ function toonTaken() {
   markeerActieveKnoppen();
 }
 
-// ---------- Toevoegen ----------
-
 function voegTaakToe() {
   const tekst = taakInvoer.value.trim();
   if (tekst === '') {
@@ -187,8 +170,6 @@ function voegTaakToe() {
   toonTaken();
   taakInvoer.focus();
 }
-
-// ---------- Knoppen koppelen ----------
 
 document.getElementById('add').addEventListener('click', voegTaakToe);
 
