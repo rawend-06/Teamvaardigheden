@@ -267,6 +267,19 @@ Een user story is pas klaar als:
 - [ ] ze **nagekeken** is door een ander teamlid
 - [ ] de code op **GitHub** staat
 - [ ] ze **goedgekeurd** is door de Product Owner (Adrian)
+
+### Story points
+We schatten elke user story in met story points (Fibonacci). De punten vul je in bij het veld **Estimate** op het kanban bord.
+
+| Punten | Betekenis |
+|---|---|
+| 1 | Kleine taak, die je snel tussen andere taken door doet. |
+| 2 | Duidelijk wat er moet gebeuren en niet veel werk, maar het vraagt wel even concentratie. |
+| 3 | Duidelijk wat er moet gebeuren, best wat werk, maar je hebt al ervaring met de technieken. |
+| 5 | Duidelijk wat er moet gebeuren, best wat werk, en sommige technieken zijn nieuw voor je. |
+| 8 | Niet helemaal duidelijk: sommige delen wel, andere technieken ken je niet. Splits de story op in kleinere stories. |
+| 13 | Geen idee hoe eraan te beginnen. Eerst uitzoeken of opsplitsen voor je eraan begint. |
+
 ### Communicatie
 - Kanaal: **Discord**, antwoord binnen 24 uur
 - Daily Scrum: 15 minuten tijdens de les (wat deed ik, wat ga ik doen, wat blokkeert mij?)
