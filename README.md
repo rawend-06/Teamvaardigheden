@@ -7,7 +7,7 @@ Simulatieproject 2026 (UCLL) · Scrum-team met 2 sprints · klant: de studentenc
 StudentBuddy is een **eenvoudige, gebruiksvriendelijke en responsieve website** die studenten helpt om hun studie te **organiseren** én om te **ontspannen**. Geen login, geen account: je opent de site en je kan meteen aan de slag, op laptop of smartphone.
  
 ### Het idee in één zin
-E�n plek waar een student studietips vindt, zijn taken bijhoudt en even kan ontspannen of focussen met een korte oefening of een pomodoro-timer.
+Eén plek waar een student studietips vindt, zijn taken bijhoudt en even kan ontspannen of focussen met een korte oefening of een pomodoro-timer.
  
 ### Onderdelen
  
@@ -15,17 +15,16 @@ E�n plek waar een student studietips vindt, zijn taken bijhoudt en even kan on
 |---|---|
 | **Homepage met navigatie** | Welkomstpagina met menu naar alle onderdelen. |
 | **Studietips** | Praktische tips (plannen, concentreren, examens...), per categorie. |
-| **Takenlijst** | Taken toevoegen, afvinken en verwijderen, bewaard in de browser, later ook met deadline. |
+| **Takenlijst** | Taken toevoegen, afvinken en verwijderen, bewaard in de browser, met deadline. |
 | **Ontspanningsoefeningen** | Korte oefeningen met stap-voor-stap uitleg en timer. |
 | **Extra's van de klant** | Motiverende quote, dark mode, contactformulier, deadline bij een taak, pomodoro-timer. |
  
-### Voorstel technische aanpak
+### Technische aanpak
 Zo simpel mogelijk, zodat iedereen mee kan en we geen tijd verliezen aan setup:
 - **HTML + CSS + JavaScript** (geen framework, geen backend)
 - Taken, deadlines en dark mode bewaren via **localStorage**
 - Tips, oefeningen en quotes staan als data in een JS-bestand
 - Code op GitHub, backlog op GitHub Projects (kanban)
-> Dit is een voorstel. Bevestig het kort in Discord zodat het hele team akkoord is.
  
 ---
  
@@ -35,15 +34,15 @@ Iedereen in het team neemt **2 user stories** op, ook de Product Owner en de Scr
  
 | Rol | Naam | Story 1 | Story 2 |
 |---|---|---|---|
-| Product Owner | Adrian | US1 Homepage met navigatie (#16) | US6 Motiverende quote |
-| Scrum Master | Kacper | US2 Eenvoudig en consistent design (#18) | US7 Dark mode |
-| Developer | Thor | US3 Studietips bekijken (#2) | US8 Contactformulier |
-| Developer | Rawend | US4 Takenlijst bijhouden (#3) | US9 Deadline bij een taak |
-| Developer | David | US5 Ontspanningsoefening (#4) | US10 Pomodoro-timer |
+| Product Owner | Adrian | US1 Homepage met navigatie (#16) | US6 Motiverende quote (#19) |
+| Scrum Master | Kacper | US2 Eenvoudig en consistent design (#18) | US7 Dark mode (#20) |
+| Developer | Thor | US3 Studietips bekijken (#2) | US8 Contactformulier (#21) |
+| Developer | Rawend | US4 Takenlijst bijhouden (#3) | US9 Deadline bij een taak (#22) |
+| Developer | David | US5 Ontspanningsoefening (#4) | US10 Pomodoro-timer (#23) |
  
 Adrian en Kacper houden daarnaast hun eigen taken (backlog en prioriteiten, Scrum-proces en kanban bord). Elke persoon krijgt een story uit de basis en een extra die daarbij aansluit: design met dark mode, takenlijst met deadline, ontspanning met pomodoro.
  
-> **Volgorde:** US1 (homepage) en US2 (design) moeten **eerst** af zijn, want alle andere pagina's bouwen daarop verder. Dit is een voorstel: leg het voor in Discord, het team beslist samen wie wat neemt.
+> **Volgorde:** US1 (homepage) en US2 (design) moesten **eerst** af zijn, want alle andere pagina's bouwen daarop verder.
  
 ---
  
@@ -51,24 +50,27 @@ Adrian en Kacper houden daarnaast hun eigen taken (backlog en prioriteiten, Scru
  
 Alle stories volgen het formaat "Als ... wil ik ... zodat ..." en hebben minstens 2 acceptatiecriteria. US1 t.e.m. US5 horen bij het MVP, US6 t.e.m. US10 zijn de extra's die de klant vroeg (alleen bouwen als het MVP af is).
  
-| # | Story | GitHub issue | Wie |
-|---|---|---|---|
-| US1 | Homepage met navigatie | #16 | Adrian |
-| US2 | Eenvoudig en consistent design | #18 | Kacper |
-| US3 | Studietips bekijken | #2 | Thor |
-| US4 | Takenlijst bijhouden | #3 | Rawend |
-| US5 | Ontspanningsoefening | #4 | David |
-| US6 | Motiverende quote | nieuw aan te maken | Adrian |
-| US7 | Dark mode | nieuw aan te maken | Kacper |
-| US8 | Contactformulier | nieuw aan te maken | Thor |
-| US9 | Deadline bij een taak | nieuw aan te maken | Rawend |
-| US10 | Pomodoro-timer | nieuw aan te maken | David |
+Alle 10 stories zijn gebouwd en staan op `main`. Een story is pas **afgerond** als ze ook nagekeken en goedgekeurd is (zie Definition of Done); dan wordt het issue gesloten.
+
+| # | Story | GitHub issue | Wie | Status (9/12) |
+|---|---|---|---|---|
+| US1 | Homepage met navigatie | #16 | Adrian | ✅ Afgerond |
+| US2 | Eenvoudig en consistent design | #18 | Kacper | 🟡 Gebouwd, wacht op review en goedkeuring |
+| US3 | Studietips bekijken | #2 | Thor | 🟡 Gebouwd, wacht op review en goedkeuring |
+| US4 | Takenlijst bijhouden | #3 | Rawend | ✅ Afgerond |
+| US5 | Ontspanningsoefening | #4 | David | 🟡 Gebouwd, wacht op review en goedkeuring |
+| US6 | Motiverende quote | #19 | Adrian | ✅ Afgerond |
+| US7 | Dark mode | #20 | Kacper | ✅ Afgerond |
+| US8 | Contactformulier | #21 | Thor | 🟡 Gebouwd, wacht op review en goedkeuring |
+| US9 | Deadline bij een taak | #22 | Rawend | ✅ Afgerond |
+| US10 | Pomodoro-timer | #23 | David | ✅ Afgerond |
  
 ### US1 – Homepage met navigatie (Adrian)
-**Als** student **wil ik** een duidelijke homepage met een menu **zodat** ik snel bij tips, taken en oefeningen raak.
-- [ ] Het menu geeft toegang tot Studietips, Takenlijst en Ontspanning.
-- [ ] De navigatie werkt op laptop én smartphone.
-- [ ] De homepage legt in één oogopslag uit wat StudentBuddy is.
+**Als** student **wil ik** een duidelijke homepage met navigatie **zodat** ik snel de studietips, takenlijst en ontspanning vind.
+- [x] De homepage legt in 1–2 zinnen uit wat StudentBuddy is.
+- [x] Er is een menu met links naar alle pagina's, zichtbaar en gelijk op elke pagina.
+- [x] Op smartphone klapt het menu in (hamburgermenu).
+- [x] Geen login nodig.
 ### US2 – Eenvoudig en consistent design (Kacper)
 **Als** student **wil ik** een eenvoudig en consistent design **zodat** de site makkelijk te gebruiken is op elke pagina.
 - [ ] Alle pagina's delen dezelfde header, footer, kleuren en lettertypes in één gedeelde `style.css`.
@@ -92,9 +94,11 @@ Alle stories volgen het formaat "Als ... wil ik ... zodat ..." en hebben minsten
 - [ ] Bij een ademhalingsoefening is er een visuele hulp (bv. cirkel die groter en kleiner wordt).
 - [ ] Na afloop zie ik een duidelijke melding dat de oefening klaar is.
 ### US6 – Motiverende quote (Adrian)
-**Als** student **wil ik** een motiverende quote zien **zodat** ik gemotiveerd blijf om te studeren.
-- [ ] Op de homepage staat een quote uit een lijst van minstens 10 quotes.
-- [ ] Een knop toont een nieuwe quote, nooit twee keer dezelfde na elkaar.
+**Als** student **wil ik** bij elk bezoek een motiverende quote zien **zodat** ik met een positieve mindset begin te studeren.
+- [x] Op de homepage staat bij elk bezoek een willekeurige quote.
+- [x] Er zijn minstens 10 verschillende quotes (nu 11).
+- [x] Elke quote vermeldt de auteur.
+- [x] Extra: een knop toont een nieuwe quote, nooit twee keer dezelfde na elkaar.
 ### US7 – Dark mode (Kacper)
 **Als** student **wil ik** tussen licht en donker kunnen wisselen **zodat** de site comfortabel is om 's avonds te gebruiken.
 - [ ] Een knop in de header wisselt tussen licht en donker thema op alle pagina's.
@@ -193,19 +197,46 @@ Iedereen werkt in eigen bestanden, dat geeft minder merge-conflicten op GitHub. 
 ## 5. Wat moet er nog gebeuren?
  
 ### Voor het team
-- [ ] 5 nieuwe user stories (US6 t.e.m. US10) als issues in GitHub aanmaken en toewijzen.
-- [ ] Bestaande issues #16, #18, #2, #3 en #4 toewijzen aan Adrian, Kacper, Thor, Rawend en David.
-- [ ] Per story de bijhorende `[DEV]`-tickets aanmaken (zie punt 4) en op het kanban bord zetten.
-- [ ] Sprint 2 plannen: sprintdoel en sprint backlog vastleggen.
-- [ ] Verdeling voorleggen in Discord en laten bevestigen.
+- [x] 5 nieuwe user stories (US6 t.e.m. US10) als issues in GitHub aanmaken (#19 t.e.m. #23).
+- [x] MVP (US1 t.e.m. US5) en alle extra's (US6 t.e.m. US10) bouwen en op `main` zetten.
+- [x] Dubbele tickets zonder acceptatiecriteria opruimen (#14 en #15 gesloten als duplicaat van #23 en #20).
+- [ ] US2 (#18), US3 (#2), US5 (#4) en US8 (#21) laten nakijken en door de PO laten goedkeuren.
+- [ ] Dubbel issue #17 (zelfde als #18) sluiten.
+- [ ] Alle issues toewijzen aan de juiste persoon en het kanban bord bijwerken.
+- [ ] De nieuwe user stories #27 t.e.m. #38 in de Backlog van het kanban bord zetten.
+
+### Nieuwe backlog na de feedback van 9/12
+Na de demo van 9/12 gaf de klant (docent) feedback. Die is uitgeschreven als nieuwe user stories, telkens met acceptatiecriteria en Definition of Done.
+
+**Feedback van de klant**
+| Issue | User story |
+|---|---|
+| #27 | Contactformulier verstuurt echt een mail |
+| #28 | Aparte pagina "Over ons" (team en werkwijze weg van de homepage) |
+| #29 | Pomodoro-tijden zelf kiezen |
+| #30 | Geluid en melding als de pomodoro-timer afloopt |
+| #31 | Inhoud op elke pagina netjes uitgelijnd |
+| #32 | Filters en sortering van de takenlijst op één lijn |
+| #33 | Pomodoro-streak met visueel overzicht |
+
+**Extra ideeën van het team**
+| Issue | User story |
+|---|---|
+| #34 | Ademhalingsoefening in het juiste ritme |
+| #35 | Taak bewerken |
+| #36 | Afgewerkte taken in één keer wissen |
+| #37 | Favoriete studietips |
+| #38 | Overzicht van mijn dag op de homepage |
+
 ### Planning en deadlines (uit de team charter)
 | Datum | Wat |
 |---|---|
 | 28/10 | Sprint review, retrospective (mad/sad/glad) en sprintplanning sprint 2 |
 | 1/11 | Retrospective en reflectie sprint 1 indienen |
 | 30/11 - 9/12 | Rest van sprint 2: MVP afwerken, UI verbeteren, testen, bugfixes |
-| 9/12 | Sprint review en retrospective sprint 2 tijdens de les |
-| 13/12 | Retrospective en reflectie sprint 2 + user stories en sprintplanning indienen |
+| 9/12 | Daily stand-up, demo en retrospective sprint 2 tijdens de les; feedback van de klant |
+| 13/12 | Retrospective en reflectie sprint 2 + user stories en sprintplanning indienen (Toledo, 23:55) |
+| 16/12 of 4/01 | Eindpresentatie en demo (30–45 min): proces, eindproduct en reflectie |
  
 ---
  
