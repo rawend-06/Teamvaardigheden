@@ -20,7 +20,7 @@
         <div class="hero-content">
             <p class="eyebrow">04 · POMODORO</p>
             <h1>Blijf gefocust</h1>
-            <p>Studeer 25 minuten, neem 5 minuten pauze en herhaal. Zo hou je het langer vol.</p>
+            <p>Studeer een blok, neem een korte pauze en herhaal. Standaard is dat 25 en 5 minuten, maar je kiest de tijden zelf.</p>
         </div>
     </header>
     <main>
@@ -35,6 +35,12 @@
                 </div>
                 <p class="finished" id="melding" role="status"></p>
                 <p class="count" id="teller" aria-live="polite"></p>
+                <form class="form pomo-settings" id="instellingen" novalidate>
+                    <div class="field"><label for="studeerMin">Studeren (minuten)</label><input id="studeerMin" type="number" min="1" max="180" step="1" inputmode="numeric" aria-describedby="fout"></div>
+                    <div class="field"><label for="pauzeMin">Pauze (minuten)</label><input id="pauzeMin" type="number" min="1" max="180" step="1" inputmode="numeric" aria-describedby="fout"></div>
+                    <button class="btn ghost" type="submit">Tijden opslaan</button>
+                    <p class="field-error" id="fout" role="alert"></p>
+                </form>
             </div>
         </section>
     </main>
