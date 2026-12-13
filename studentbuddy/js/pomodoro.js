@@ -16,6 +16,15 @@ function toon() {
   $('modus').className = 'mode-badge ' + (modus === 'studeer' ? '' : 'pauze');
   $('teller').textContent = 'Afgewerkte pomodoro’s vandaag: ' + aantal;
   document.title = id ? fmt(rest) + ' · ' + $('modus').textContent : BASIS;
+  const ring = $('pomoRing');
+  if (ring) {
+    const totaal = (modus === 'studeer' ? tijden.studeer : tijden.pauze) * 60;
+    const omtrek = 2 * Math.PI * 116;
+    const voortgang = totaal > 0 ? Math.max(0, Math.min(1, rest / totaal)) : 0;
+    ring.style.strokeDasharray = omtrek;
+    ring.style.strokeDashoffset = omtrek * (1 - voortgang);
+    ring.classList.toggle('is-pause', modus !== 'studeer');
+  }
 }
 // Drie korte piepjes. De AudioContext wordt bij "Start" gemaakt, anders blokkeert de browser het geluid in een ander tabblad.
 function piep() {
@@ -35,8 +44,8 @@ function meld(tekst) {
   }
 }
 function volgende() {
-  if (modus === 'studeer') { aantal++; bewaar(); modus = 'pauze'; rest = tijden.pauze * 60; meld('🎉 Studeerblok voorbij! Neem nu ' + tijden.pauze + ' minuten pauze.'); }
-  else { modus = 'studeer'; rest = tijden.studeer * 60; meld('💪 Pauze voorbij! Tijd om opnieuw te focussen.'); }
+  if (modus === 'studeer') { aantal++; bewaar(); modus = 'pauze'; rest = tijden.pauze * 60; meld('Studeerblok voorbij. Neem nu ' + tijden.pauze + ' minuten pauze.'); }
+  else { modus = 'studeer'; rest = tijden.studeer * 60; meld('Pauze voorbij. Tijd om opnieuw te focussen.'); }
   eind = Date.now() + rest * 1000; toon();
 }
 function tick() { rest = Math.max(0, Math.ceil((eind - Date.now()) / 1000)); if (rest <= 0) volgende(); else toon(); }

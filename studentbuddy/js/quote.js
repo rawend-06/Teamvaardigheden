@@ -13,12 +13,18 @@ const QUOTES = [
   { tekst: 'De beste manier om de toekomst te voorspellen, is haar uit te vinden.', auteur: 'Alan Kay' }
 ];
 let laatste = -1;
-function nieuweQuote() {
+function nieuweQuote(eerste) {
   let i;
   do { i = Math.floor(Math.random() * QUOTES.length); } while (i === laatste);
   laatste = i;
-  document.getElementById('quoteTekst').textContent = '“' + QUOTES[i].tekst + '”';
-  document.getElementById('quoteAuteur').textContent = '— ' + QUOTES[i].auteur;
+  const kaart = document.getElementById('quoteCard');
+  const zet = () => {
+    document.getElementById('quoteTekst').textContent = '“' + QUOTES[i].tekst + '”';
+    document.getElementById('quoteAuteur').textContent = QUOTES[i].auteur;
+  };
+  if (eerste || !kaart) { zet(); return; }
+  kaart.classList.add('is-swapping');
+  setTimeout(() => { zet(); kaart.classList.remove('is-swapping'); }, 150);
 }
-document.getElementById('quoteKnop').addEventListener('click', nieuweQuote);
-nieuweQuote();
+document.getElementById('quoteKnop').addEventListener('click', () => nieuweQuote(false));
+nieuweQuote(true);
