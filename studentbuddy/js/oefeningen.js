@@ -6,15 +6,16 @@ const OEFENINGEN=[
 const oef=document.getElementById('oef'),det=document.getElementById('detail'),tijd=document.getElementById('tijd'),
  circle=document.getElementById('circle'),klaar=document.getElementById('klaar');
 let timer=null;
-function kies(o){
+function kies(o,kaart){
  if(timer)timer.pause();
+ oef.querySelectorAll('.card').forEach(c=>c.classList.toggle('is-selected',c===kaart));
  det.hidden=false;klaar.textContent='';circle.hidden=!o.ademhaling;circle.classList.remove('run');
  document.getElementById('dTitel').textContent=o.titel;
  document.getElementById('dBeschr').textContent=o.beschrijving;
  const ol=document.getElementById('dStappen');ol.innerHTML='';
  o.stappen.forEach(s=>{const li=document.createElement('li');li.textContent=s;ol.appendChild(li)});
  tijd.textContent=fmt(o.duur);
- timer=createTimer(o.duur,s=>{tijd.textContent=fmt(s)},()=>{circle.classList.remove('run');klaar.textContent='✅ Goed gedaan! Oefening klaar.'});
+ timer=createTimer(o.duur,s=>{tijd.textContent=fmt(s)},()=>{circle.classList.remove('run');klaar.textContent='Oefening klaar. Goed gedaan.'});
  det.scrollIntoView({behavior:'smooth'});
 }
 OEFENINGEN.forEach(o=>{
@@ -22,7 +23,7 @@ OEFENINGEN.forEach(o=>{
  a.innerHTML='<span class="tag"></span><h3></h3><p></p><button class="btn" style="margin-top:14px">Open oefening</button>';
  a.querySelector('.tag').textContent=Math.round(o.duur/60)+' min';
  a.querySelector('h3').textContent=o.titel;a.querySelector('p').textContent=o.beschrijving;
- a.querySelector('button').onclick=()=>kies(o);oef.appendChild(a)});
+ a.querySelector('button').onclick=()=>kies(o,a);oef.appendChild(a)});
 document.getElementById('start').onclick=()=>{if(!timer)return;klaar.textContent='';timer.start();circle.classList.add('run')};
 document.getElementById('pauze').onclick=()=>{if(!timer)return;timer.pause();circle.classList.remove('run')};
 document.getElementById('reset').onclick=()=>{if(!timer)return;timer.reset();circle.classList.remove('run');klaar.textContent=''};

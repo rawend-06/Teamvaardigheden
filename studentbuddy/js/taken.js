@@ -87,15 +87,18 @@ function maakTaakElement(taak) {
   if (taak.deadline) {
     const deadline = document.createElement('span');
     deadline.className = 'deadline';
-    const voorvoegsel = isVerlopen(taak) ? '⚠️ Verlopen: ' : '📅 ';
-    deadline.textContent = voorvoegsel + leesbareDatum(taak.deadline);
+    const verlopen = isVerlopen(taak);
+    deadline.innerHTML = verlopen
+      ? '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>'
+      : '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+    deadline.append((verlopen ? 'Verlopen: ' : '') + leesbareDatum(taak.deadline));
     item.appendChild(deadline);
   }
 
   const verwijderKnop = document.createElement('button');
   verwijderKnop.type = 'button';
   verwijderKnop.className = 'icon-btn';
-  verwijderKnop.textContent = '🗑';
+  verwijderKnop.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
   verwijderKnop.setAttribute('aria-label', 'Verwijderen: ' + taak.tekst);
   verwijderKnop.addEventListener('click', function () {
     taken = taken.filter(function (andere) { return andere.id !== taak.id; });

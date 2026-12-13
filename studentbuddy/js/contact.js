@@ -20,8 +20,11 @@ form.addEventListener('submit', e => {
   ok.hidden = true;
   const geldig = Object.keys(regels).map(check).every(Boolean);
   if (!geldig) { form.querySelector('[aria-invalid="true"]').focus(); return; }
-  ok.textContent = '✅ Bedankt, ' + form.elements.naam.value.trim() + '! Je bericht is verzonden naar Team Big-5.';
+  const naam = form.elements.naam.value.trim();
+  ok.innerHTML = '<span class="success-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="success-body"><strong>Bericht verzonden</strong><span class="success-text"></span></span>';
+  ok.querySelector('.success-text').textContent = 'Bedankt, ' + naam + '. Je bericht is verzonden naar Team Big-5.';
   ok.hidden = false;
+  Object.keys(regels).forEach(n => form.elements[n].removeAttribute('aria-invalid'));
   form.reset();
   ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });

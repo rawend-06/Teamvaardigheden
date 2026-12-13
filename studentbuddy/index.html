@@ -13,175 +13,459 @@
             <a class="logo" href="#home">StudentBuddy</a>
             <div class="nav-links" id="menu"><a href="index.html" class="active">Start</a><a href="tips.html">Studietips</a><a href="taken.html">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a></div>
             <div class="nav-actions">
-                <button class="icon-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema" aria-pressed="false">🌙</button>
-                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu">☰</button>
+                <button class="icon-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema" aria-pressed="false"></button>
+                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"></button>
             </div>
         </nav>
 
         <div class="hero-content" id="home">
-            <p class="eyebrow">TEAM BIG-5 · SIMULATIEPROJECT 2026</p>
-            <h1>Studeren met meer <span>overzicht.</span></h1>
-            <p>StudentBuddy helpt studenten hun studie te organiseren én tijd te maken om te ontspannen.</p>
-            <a class="button" href="tips.html">Probeer StudentBuddy</a>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow hero-badge"><span class="status-dot" aria-hidden="true"></span>Voor studenten, door Team Big-5</p>
+                    <h1>Studeren met meer <span>overzicht.</span></h1>
+                    <p class="hero-lead">StudentBuddy helpt studenten hun studie te organiseren én tijd te maken om te ontspannen.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="tips.html">Probeer StudentBuddy</a>
+                        <a class="button-secondary" href="pomodoro.html">Start een focussessie</a>
+                    </div>
+                    <ul class="hero-meta">
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>Geen account nodig</li>
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>Werkt volledig offline</li>
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Licht en donker thema</li>
+                    </ul>
+                </div>
+
+                <aside class="hero-studio" aria-label="Live voorbeeld van StudentBuddy">
+                    <div class="studio-bar">
+                        <span class="studio-title"><span class="status-dot" aria-hidden="true"></span>Studieruimte</span>
+                        <div class="studio-tabs" role="tablist" aria-label="Kies voorbeeld">
+                            <button class="studio-tab is-active" type="button" role="tab" aria-selected="true" data-studio-tab="focus">Focus</button>
+                            <button class="studio-tab" type="button" role="tab" aria-selected="false" data-studio-tab="taken">Taken</button>
+                            <button class="studio-tab" type="button" role="tab" aria-selected="false" data-studio-tab="adem">Adem</button>
+                        </div>
+                    </div>
+                    <div class="studio-body">
+                        <div class="studio-panel" data-studio-panel="focus">
+                            <div class="studio-dial-wrap">
+                                <svg class="studio-dial-svg" viewBox="0 0 180 180" aria-hidden="true">
+                                    <circle class="studio-dial-track" cx="90" cy="90" r="78"/>
+                                    <circle class="studio-dial-arc" id="heroDialArc" cx="90" cy="90" r="78" stroke-dasharray="490.09" stroke-dashoffset="0"/>
+                                </svg>
+                                <div class="studio-dial-center">
+                                    <div class="studio-clock" id="heroClock">25:00</div>
+                                    <div class="studio-state" id="heroClockState">Klaar voor een blok</div>
+                                </div>
+                            </div>
+                            <div class="studio-controls">
+                                <button class="btn" id="heroPlayBtn" type="button">Start voorbeeld</button>
+                                <button class="btn ghost" id="heroResetBtn" type="button">Reset</button>
+                            </div>
+                            <div class="studio-metrics">
+                                <div class="studio-metric">
+                                    <span class="studio-metric-val" id="heroOpenTasks">0</span>
+                                    <span class="studio-metric-lbl">Open taken</span>
+                                </div>
+                                <div class="studio-metric">
+                                    <span class="studio-metric-val" id="heroPomoCount">0</span>
+                                    <span class="studio-metric-lbl">Blokken vandaag</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="studio-panel" data-studio-panel="taken" hidden>
+                            <ul class="studio-task-list">
+                                <li>
+                                    <button class="studio-task-btn is-done" type="button" data-demo-task>
+                                        <span class="studio-check" aria-hidden="true"><svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                        <span class="studio-task-text">Hoofdstuk 3 samenvatten</span>
+                                        <span class="studio-task-due">Klaar</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="studio-task-btn" type="button" data-demo-task>
+                                        <span class="studio-check" aria-hidden="true"></span>
+                                        <span class="studio-task-text">Oefenvragen statistiek maken</span>
+                                        <span class="studio-task-due">Morgen</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="studio-task-btn" type="button" data-demo-task>
+                                        <span class="studio-check" aria-hidden="true"></span>
+                                        <span class="studio-task-text">Weekplanning bijwerken</span>
+                                        <span class="studio-task-due">Vrijdag</span>
+                                    </button>
+                                </li>
+                            </ul>
+                            <a class="studio-footer-link" href="taken.html">Open je volledige takenlijst</a>
+                        </div>
+
+                        <div class="studio-panel" data-studio-panel="adem" hidden>
+                            <div class="studio-breathe-stage">
+                                <div class="mini-breathe" aria-hidden="true">
+                                    <span class="mini-breathe-ring outer"></span>
+                                    <span class="mini-breathe-ring"></span>
+                                    <span class="mini-breathe-core">4 · 7 · 8</span>
+                                </div>
+                                <p class="preview-note">Adem 4 seconden in, houd 7 seconden vast en adem 8 seconden rustig uit.</p>
+                            </div>
+                            <a class="studio-footer-link" href="ontspanning.html">Start een ontspanningsoefening</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
         </div>
     </header>
 
     <main>
-        <section class="section" id="missie">
-            <p class="eyebrow">01 · ONZE MISSIE</p>
+        <section class="section" id="missie" data-reveal>
+            <p class="eyebrow">Onze missie</p>
             <h2>Wat is StudentBuddy?</h2>
             <p class="intro">We ontwikkelen een eenvoudige, gebruiksvriendelijke en responsieve website die studenten helpt bij hun studie en ontspanning.</p>
-            <div class="feature-grid">
-                <article class="card">
-                    <div class="icon">📚</div>
-                    <h3>Studietips</h3>
-                    <p>Handige tips om efficiënter te studeren en je werk te organiseren.</p>
-                    <a class="card-link" href="tips.html">Bekijk de tips →</a>
+
+            <div class="feature-grid bento-grid">
+                <article class="card bento-card bento-span-7">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Pomodoro-timer</h3>
+                            <span class="bento-kicker">Focus</span>
+                        </div>
+                        <p>Studeer gefocust in blokken met korte pauzes. Je kiest zelf hoe lang en krijgt een melding zodra je blok voorbij is.</p>
+                    </div>
+                    <div class="bento-preview preview-pomo" aria-hidden="true">
+                        <div class="preview-ring">
+                            <svg viewBox="0 0 88 88">
+                                <circle cx="44" cy="44" r="37" fill="none" stroke="var(--border)" stroke-width="5"/>
+                                <circle cx="44" cy="44" r="37" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="232.48" stroke-dashoffset="58"/>
+                            </svg>
+                            <span class="preview-ring-time">18:45</span>
+                        </div>
+                        <div class="preview-pomo-meta">
+                            <div class="preview-pill-row">
+                                <span class="preview-pill is-on">Studeren · 25 min</span>
+                                <span class="preview-pill">Pauze · 5 min</span>
+                            </div>
+                            <span class="preview-note">Eigen tijden van 1 tot 180 min en geluidsmelding</span>
+                        </div>
+                    </div>
+                    <a class="card-link" href="pomodoro.html">Start een blok</a>
                 </article>
-                <article class="card">
-                    <div class="icon">✓</div>
-                    <h3>Takenlijst</h3>
-                    <p>Een duidelijk overzicht van taken en wat er nog moet gebeuren.</p>
-                    <a class="card-link" href="taken.html">Naar de takenlijst →</a>
+
+                <article class="card bento-card bento-span-5">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Takenlijst</h3>
+                            <span class="bento-kicker">Overzicht</span>
+                        </div>
+                        <p>Een duidelijk overzicht van taken, deadlines en wat er nog moet gebeuren.</p>
+                    </div>
+                    <div class="bento-preview" aria-hidden="true">
+                        <ul class="preview-tasks">
+                            <li class="is-done">
+                                <span class="preview-box"><svg class="i" style="width:11px;height:11px" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+                                <span>Notities nalezen</span>
+                            </li>
+                            <li>
+                                <span class="preview-box"></span>
+                                <span>Labo afwerken</span>
+                                <span class="preview-due">Morgen</span>
+                            </li>
+                            <li>
+                                <span class="preview-box"></span>
+                                <span>Oude examens oefenen</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a class="card-link" href="taken.html">Naar de takenlijst</a>
                 </article>
-                <article class="card">
-                    <div class="icon">🌿</div>
-                    <h3>Ontspanning</h3>
-                    <p>Oefeningen die studenten helpen om even tot rust te komen.</p>
-                    <a class="card-link" href="ontspanning.html">Ontspan even →</a>
+
+                <article class="card bento-card bento-span-5">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Ontspanning</h3>
+                            <span class="bento-kicker">Rust</span>
+                        </div>
+                        <p>Korte ademhalings- en beweegoefeningen om even tot rust te komen.</p>
+                    </div>
+                    <div class="bento-preview preview-calm" aria-hidden="true">
+                        <div class="bento-breathe">
+                            <span class="bento-breathe-ring"></span>
+                            <span class="bento-breathe-dot"></span>
+                        </div>
+                        <div>
+                            <strong style="font-size:0.88rem;color:var(--text)">4-7-8 ademhaling</strong>
+                            <div class="preview-rhythm">
+                                <span>4s in</span>
+                                <span>7s vast</span>
+                                <span>8s uit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="card-link" href="ontspanning.html">Ontspan even</a>
                 </article>
-                <article class="card">
-                    <div class="icon">🍅</div>
-                    <h3>Pomodoro-timer</h3>
-                    <p>Studeer gefocust in blokken van 25 minuten met telkens 5 minuten pauze.</p>
-                    <a class="card-link" href="pomodoro.html">Start een blok →</a>
+
+                <article class="card bento-card bento-span-7">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Studietips</h3>
+                            <span class="bento-kicker">Methode</span>
+                        </div>
+                        <p>Praktische tips om efficiënter te plannen, je gsm weg te leggen en gericht voor examens te studeren.</p>
+                    </div>
+                    <div class="bento-preview" aria-hidden="true">
+                        <div class="preview-pill-row">
+                            <span class="preview-pill is-on">Plannen</span>
+                            <span class="preview-pill">Concentratie</span>
+                            <span class="preview-pill">Examens</span>
+                        </div>
+                        <div class="preview-tip-box">
+                            <strong>Test jezelf</strong>
+                            <span>Maak oefenvragen in plaats van alleen te herlezen.</span>
+                        </div>
+                    </div>
+                    <a class="card-link" href="tips.html">Bekijk de tips</a>
                 </article>
-                <article class="card">
-                    <div class="icon">✉️</div>
-                    <h3>Contact</h3>
-                    <p>Heb je feedback of een vraag? Stuur een bericht naar het team.</p>
-                    <a class="card-link" href="contact.html">Stuur een bericht →</a>
+
+                <article class="card bento-card bento-span-6">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Motivatie</h3>
+                            <span class="bento-kicker">Dagelijks</span>
+                        </div>
+                        <p>Even een duwtje in de rug nodig? Lees hieronder een motiverende quote.</p>
+                    </div>
+                    <div class="bento-preview" aria-hidden="true">
+                        <p class="preview-quote-snip">“Een reis van duizend mijl begint met één stap.”</p>
+                        <span class="preview-note">Lao Tzu</span>
+                    </div>
+                    <a class="card-link" href="#quote">Naar de quote</a>
                 </article>
-                <article class="card">
-                    <div class="icon">💡</div>
-                    <h3>Motivatie</h3>
-                    <p>Even een duwtje in de rug nodig? Lees hieronder een motiverende quote.</p>
-                    <a class="card-link" href="#quote">Naar de quote →</a>
+
+                <article class="card bento-card bento-span-6">
+                    <div class="bento-head">
+                        <div class="bento-head-top">
+                            <h3>Contact</h3>
+                            <span class="bento-kicker">Team Big-5</span>
+                        </div>
+                        <p>Heb je feedback of een vraag? Stuur rechtstreeks een bericht naar het team.</p>
+                    </div>
+                    <div class="bento-preview preview-contact-rows" aria-hidden="true">
+                        <div class="preview-fake-input">Naam en e-mailadres</div>
+                        <div class="preview-fake-input">Stuur feedback over StudentBuddy...</div>
+                    </div>
+                    <a class="card-link" href="contact.html">Stuur een bericht</a>
                 </article>
             </div>
         </section>
 
-        <section class="section" id="quote" style="padding-top:0">
-            <div class="content-panel quote-card">
-                <p class="eyebrow">MOTIVATIE</p>
+        <section class="section quote-section" id="quote" data-reveal>
+            <div class="content-panel quote-card" id="quoteCard">
+                <div class="quote-mark" aria-hidden="true">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                </div>
+                <p class="eyebrow">Motivatie</p>
                 <blockquote id="quoteTekst">“Een reis van duizend mijl begint met één stap.”</blockquote>
-                <p class="quote-author" id="quoteAuteur">— Lao Tzu</p>
-                <button class="btn" id="quoteKnop" type="button">Nieuwe quote</button>
+                <p class="quote-author" id="quoteAuteur">Lao Tzu</p>
+                <button class="btn ghost" id="quoteKnop" type="button">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                    Nieuwe quote
+                </button>
             </div>
         </section>
 
-        <section class="section light-section" id="doelen">
-            <p class="eyebrow">02 · DOELSTELLINGEN</p>
-            <h2>Wat willen we bereiken?</h2>
-            <div class="content-panel">
-                <ul class="check-list">
-                    <li>Na twee sprints een werkend MVP opleveren.</li>
-                    <li>Een takenlijst, studietips en ontspanningsoefeningen aanbieden.</li>
-                    <li>De website laten werken op laptop én smartphone.</li>
-                    <li>Elke sprint minstens één bruikbaar increment opleveren.</li>
-                    <li>User stories voorzien van minstens twee acceptatiecriteria.</li>
-                    <li>Na elke sprint een review en retrospective houden.</li>
-                    <li>Extra's van de klant (quote, dark mode, contactformulier, deadlines en pomodoro-timer) bouwen nadat het MVP klaar is.</li>
-                </ul>
+        <section class="section light-section" id="doelen" data-reveal>
+            <div class="goals-layout">
+                <div class="goals-summary">
+                    <p class="eyebrow">Doelstellingen</p>
+                    <h2>Wat willen we bereiken?</h2>
+                    <p class="intro">Van een werkend MVP na twee sprints tot doordachte klantextra's die elke student direct kan gebruiken.</p>
+                    <div class="kpi-strip">
+                        <div class="kpi-box"><span class="kpi-num">2</span><span class="kpi-lbl">Sprints</span></div>
+                        <div class="kpi-box"><span class="kpi-num">6</span><span class="kpi-lbl">Functies</span></div>
+                        <div class="kpi-box"><span class="kpi-num">100%</span><span class="kpi-lbl">Offline</span></div>
+                    </div>
+                </div>
+                <div class="content-panel">
+                    <ul class="check-list">
+                        <li>Na twee sprints een werkend MVP opleveren.</li>
+                        <li>Een takenlijst, studietips en ontspanningsoefeningen aanbieden.</li>
+                        <li>De website laten werken op laptop én smartphone.</li>
+                        <li>Elke sprint minstens één bruikbaar increment opleveren.</li>
+                        <li>User stories voorzien van minstens twee acceptatiecriteria.</li>
+                        <li>Na elke sprint een review en retrospective houden.</li>
+                        <li>Extra's van de klant (quote, dark mode, contactformulier, deadlines en pomodoro-timer) bouwen nadat het MVP klaar is.</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <section class="section" id="team">
-            <p class="eyebrow">03 · ONS TEAM</p>
-            <h2>Team Big-5</h2>
-            <p class="intro">Iedereen draagt bij aan het project en leert bij.</p>
+        <section class="section" id="team" data-reveal>
+            <div class="team-head">
+                <div>
+                    <p class="eyebrow">Ons team</p>
+                    <h2>Team Big-5</h2>
+                    <p class="intro">Iedereen draagt bij aan het project en leert bij.</p>
+                </div>
+                <span class="team-meta-pill">5 leden · Zelforganiserend Scrum-team</span>
+            </div>
             <div class="team-grid">
+                <div class="team-roster-header" aria-hidden="true">
+                    <span>Naam</span>
+                    <span>Rol</span>
+                    <span>Verantwoordelijkheid</span>
+                    <span style="text-align:right">Focus</span>
+                </div>
                 <article class="team-card">
-                    <div class="avatar">A</div>
                     <h3>Adrian</h3>
                     <p class="role">Product Owner</p>
-                    <p>Beheert de product backlog, schrijft user stories en bepaalt de prioriteiten.</p>
+                    <p class="team-desc">Beheert de product backlog, schrijft user stories en bepaalt de prioriteiten.</p>
+                    <div class="team-tags"><span class="team-tag">Backlog</span><span class="team-tag">User stories</span></div>
                 </article>
                 <article class="team-card">
-                    <div class="avatar">K</div>
                     <h3>Kacper</h3>
                     <p class="role">Scrum Master</p>
-                    <p>Bewaakt het Scrum-proces, helpt blokkades oplossen en beheert het Kanban-bord.</p>
+                    <p class="team-desc">Bewaakt het Scrum-proces, helpt blokkades oplossen en beheert het Kanban-bord.</p>
+                    <div class="team-tags"><span class="team-tag">Scrum</span><span class="team-tag">Kanban</span></div>
                 </article>
                 <article class="team-card">
-                    <div class="avatar">T</div>
                     <h3>Thor</h3>
                     <p class="role">Developer</p>
-                    <p>Plant en ontwikkelt samen met het team het werk uit de sprint backlog.</p>
+                    <p class="team-desc">Plant en ontwikkelt samen met het team het werk uit de sprint backlog.</p>
+                    <div class="team-tags"><span class="team-tag">Sprint backlog</span><span class="team-tag">Front-end</span></div>
                 </article>
                 <article class="team-card">
-                    <div class="avatar">R</div>
                     <h3>Rawend</h3>
                     <p class="role">Developer</p>
-                    <p>Denkt mee over de aanpak en werkt taken uit de sprint backlog af.</p>
+                    <p class="team-desc">Denkt mee over de aanpak en werkt taken uit de sprint backlog af.</p>
+                    <div class="team-tags"><span class="team-tag">Aanpak</span><span class="team-tag">Front-end</span></div>
                 </article>
                 <article class="team-card">
-                    <div class="avatar">D</div>
                     <h3>David</h3>
                     <p class="role">Developer</p>
-                    <p>Werkt samen met het team aan haalbare taken en de technische uitvoering.</p>
+                    <p class="team-desc">Werkt samen met het team aan haalbare taken en de technische uitvoering.</p>
+                    <div class="team-tags"><span class="team-tag">Uitvoering</span><span class="team-tag">Kwaliteit</span></div>
                 </article>
             </div>
         </section>
 
-        <section class="section light-section" id="waarden">
-            <p class="eyebrow">04 · ONZE WAARDEN</p>
+        <section class="section light-section" id="waarden" data-reveal>
+            <p class="eyebrow">Onze waarden</p>
             <h2>Hoe werken we samen?</h2>
+            <p class="intro">Zes afspraken die onze samenwerking helder en betrouwbaar houden.</p>
             <div class="values-grid">
-                <article class="value-item"><h3>Communicatie</h3><p>We vragen door bij onduidelijkheden en geven directe feedback.</p></article>
-                <article class="value-item"><h3>Organisatie</h3><p>We respecteren afspraken en deadlines en waarschuwen op tijd.</p></article>
-                <article class="value-item"><h3>Verantwoordelijkheid</h3><p>Iedereen neemt verantwoordelijkheid voor zijn eigen afspraken.</p></article>
-                <article class="value-item"><h3>Vertrouwen</h3><p>We delen ideeën en fouten zonder oordeel en durven hulp vragen.</p></article>
-                <article class="value-item"><h3>Groei</h3><p>We leren uit fouten en passen verbeterpunten toe in de volgende sprint.</p></article>
-                <article class="value-item"><h3>Afspraken nakomen</h3><p>We spreken elkaar eerst rechtstreeks aan. Bij herhaling helpt de Scrum Master bemiddelen.</p></article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
+                    <h3>Communicatie</h3>
+                    <p>We vragen door bij onduidelijkheden en geven directe feedback.</p>
+                </article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+                    <h3>Organisatie</h3>
+                    <p>We respecteren afspraken en deadlines en waarschuwen op tijd.</p>
+                </article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <h3>Verantwoordelijkheid</h3>
+                    <p>Iedereen neemt verantwoordelijkheid voor zijn eigen afspraken.</p>
+                </article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></div>
+                    <h3>Vertrouwen</h3>
+                    <p>We delen ideeën en fouten zonder oordeel en durven hulp vragen.</p>
+                </article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+                    <h3>Groei</h3>
+                    <p>We leren uit fouten en passen verbeterpunten toe in de volgende sprint.</p>
+                </article>
+                <article class="value-item">
+                    <div class="value-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg></div>
+                    <h3>Afspraken nakomen</h3>
+                    <p>We spreken elkaar eerst rechtstreeks aan. Bij herhaling helpt de Scrum Master bemiddelen.</p>
+                </article>
             </div>
         </section>
 
-        <section class="section" id="communicatie">
-            <p class="eyebrow">05 · COMMUNICATIE</p>
+        <section class="section" id="communicatie" data-reveal>
+            <p class="eyebrow">Communicatie</p>
             <h2>We blijven op de hoogte</h2>
+            <p class="intro">Korte lijnen en vaste momenten zorgen ervoor dat niemand vastloopt.</p>
             <div class="communication-box">
-                <div><span class="big-icon">💬</span><h3>Discord</h3><p>Ons communicatiekanaal. We antwoorden binnen 24 uur en noteren beslissingen en afspraken hier.</p></div>
-                <div><span class="big-icon">⏱</span><h3>Daily Scrum</h3><p>Een overleg van 15 minuten tijdens de les: wat heb ik gedaan, wat ga ik doen en wat blokkeert mij?</p></div>
-                <div><span class="big-icon">📋</span><h3>GitHub Projects</h3><p>We beheren de backlog en het Kanban-bord met de kolommen To do, Doing en Done.</p></div>
+                <div class="channel-col">
+                    <div class="channel-top">
+                        <span class="big-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+                        <span class="channel-cadence">Antwoord binnen 24u</span>
+                    </div>
+                    <h3>Discord</h3>
+                    <p>Ons communicatiekanaal. We antwoorden binnen 24 uur en noteren beslissingen en afspraken hier.</p>
+                </div>
+                <div class="channel-col">
+                    <div class="channel-top">
+                        <span class="big-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+                        <span class="channel-cadence">15 min tijdens de les</span>
+                    </div>
+                    <h3>Daily Scrum</h3>
+                    <p>Een overleg van 15 minuten tijdens de les: wat heb ik gedaan, wat ga ik doen en wat blokkeert mij?</p>
+                </div>
+                <div class="channel-col">
+                    <div class="channel-top">
+                        <span class="big-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg></span>
+                        <span class="channel-cadence">To do · Doing · Done</span>
+                    </div>
+                    <h3>GitHub Projects</h3>
+                    <p>We beheren de backlog en het Kanban-bord met de kolommen To do, Doing en Done.</p>
+                </div>
             </div>
         </section>
 
-        <section class="section light-section" id="scrum">
-            <p class="eyebrow">06 · ONZE WERKWIJZE</p>
+        <section class="section light-section" id="scrum" data-reveal>
+            <p class="eyebrow">Onze werkwijze</p>
             <h2>Werken in sprints</h2>
             <p class="intro">We werken als zelforganiserend Scrum-team aan een MVP in twee sprints.</p>
             <div class="timeline">
                 <article class="timeline-item">
-                    <div class="timeline-number">1</div>
-                    <div><p class="date">15/10 – 28/10</p><h3>Sprint 1</h3><p>De basisfunctionaliteiten bouwen: ongeveer drie vierde van het MVP.</p></div>
+                    <div class="timeline-node-row">
+                        <div class="timeline-number">1</div>
+                        <p class="date">15/10 tot 28/10</p>
+                    </div>
+                    <div class="timeline-card">
+                        <h3>Sprint 1</h3>
+                        <p>De basisfunctionaliteiten bouwen: ongeveer drie vierde van het MVP.</p>
+                        <div class="sprint-bar" aria-hidden="true"><div class="sprint-bar-fill" style="width:75%"></div></div>
+                        <span class="sprint-bar-label">Doel: drie vierde van het MVP</span>
+                    </div>
                 </article>
                 <article class="timeline-item">
-                    <div class="timeline-number">2</div>
-                    <div><p class="date">28/10 – 1/11 en 30/11 – 9/12</p><h3>Sprint 2</h3><p>Het MVP afwerken, de gebruikersinterface verbeteren, testen en fouten oplossen.</p></div>
+                    <div class="timeline-node-row">
+                        <div class="timeline-number">2</div>
+                        <p class="date">28/10 tot 1/11 en 30/11 tot 9/12</p>
+                    </div>
+                    <div class="timeline-card">
+                        <h3>Sprint 2</h3>
+                        <p>Het MVP afwerken, de gebruikersinterface verbeteren, testen en fouten oplossen.</p>
+                        <div class="sprint-bar" aria-hidden="true"><div class="sprint-bar-fill" style="width:100%"></div></div>
+                        <span class="sprint-bar-label">Op 9/12: alle 10 stories gebouwd</span>
+                    </div>
                 </article>
             </div>
-            <div class="content-panel">
+            <div class="content-panel dod-banner">
                 <h3>Definition of Done</h3>
                 <p>Een user story is klaar wanneer ze aan de acceptatiecriteria voldoet, getest is op laptop en smartphone, door een ander teamlid is nagekeken, op GitHub staat en door de Product Owner is goedgekeurd.</p>
+                <ul class="dod-pills">
+                    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acceptatiecriteria</li>
+                    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Laptop en smartphone</li>
+                    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nagekeken door teamlid</li>
+                    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Op GitHub</li>
+                    <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Goedgekeurd door PO</li>
+                </ul>
             </div>
         </section>
     </main>
 
     <footer>
         <a class="logo footer-logo" href="#home">StudentBuddy</a>
-        <p>Team Big-5 · Simulatieproject 2026</p>
+        <p>&copy; 2026 Team Big-5. Simulatieproject UCLL.</p>
     </footer>
     <script src="js/quote.js"></script>
+    <script src="js/home.js"></script>
 </body>
 </html>
