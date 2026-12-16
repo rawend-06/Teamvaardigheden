@@ -36,7 +36,7 @@ function vandaag() {
 
 function leesbareDatum(isoDatum) {
   const [jaar, maand, dag] = isoDatum.split('-').map(Number);
-  return new Date(jaar, maand - 1, dag).toLocaleDateString('nl-BE', {
+  return new Date(jaar, maand - 1, dag).toLocaleDateString({ en: 'en-GB', fr: 'fr-BE' }[document.documentElement.lang] || 'nl-BE', {
     day: 'numeric',
     month: 'short',
     year: 'numeric'
@@ -80,6 +80,7 @@ function maakTaakElement(taak) {
   });
 
   const tekst = document.createElement('span');
+  tekst.setAttribute('translate', 'no');
   tekst.textContent = taak.tekst;
 
   item.append(vinkje, tekst);

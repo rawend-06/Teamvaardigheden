@@ -20,7 +20,7 @@ function toon(cat){
   a.innerHTML='<span class="tag"></span><h3></h3><p></p>';
   a.querySelector('.tag').textContent=t.c;a.querySelector('h3').textContent=t.t;a.querySelector('p').textContent=t.d;
   box.appendChild(a)});
- fl.querySelectorAll('.chip').forEach(b=>{const on=b.textContent===cat;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+ fl.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
 }
-cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>toon(c);fl.appendChild(b)});
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.dataset.cat=c;b.textContent=c;b.onclick=()=>toon(c);fl.appendChild(b)});
 toon('Alle');

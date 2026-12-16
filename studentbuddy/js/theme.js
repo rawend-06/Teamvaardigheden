@@ -1,43 +1,76 @@
-/* Dark mode (US7) + menu op smartphone (US1) + subtiele scroll-reveal. Wordt in de <head> geladen zodat er geen flits is. */
+/* Thema (US7), instellingen- en accountknop in de header, menu op smartphone (US1) en scroll-reveal.
+   Wordt in de <head> geladen zodat er geen flits is. */
 (function () {
-  var KEY = 'studentbuddy-thema', root = document.documentElement, thema = 'light';
+  var THEMA_KEY = 'studentbuddy-thema', ACCOUNT_KEY = 'studentbuddy-account', root = document.documentElement;
   root.classList.add('js');
-  try {
-    var s = localStorage.getItem(KEY);
-    if (s === 'dark' || s === 'light') thema = s;
-    else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) thema = 'dark';
-  } catch (e) {}
-  root.setAttribute('data-theme', thema);
+
+  function lees(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function schrijf(key, waarde) { try { if (waarde === null) localStorage.removeItem(key); else localStorage.setItem(key, waarde); } catch (e) {} }
+
+  // keuze: 'light', 'dark' of 'system' (volgt het toestel)
+  function themaKeuze() {
+    var s = lees(THEMA_KEY);
+    return s === 'dark' || s === 'light' ? s : 'system';
+  }
+  function pasThemaToe() {
+    var keuze = themaKeuze(), thema = keuze;
+    if (keuze === 'system') thema = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', thema);
+  }
+  pasThemaToe();
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (themaKeuze() === 'system') pasThemaToe(); });
+  }
+
+  function account() {
+    try { return JSON.parse(lees(ACCOUNT_KEY)); } catch (e) { return null; }
+  }
+
+  // gedeeld met instellingen.js en login.js
+  window.StudentBuddy = {
+    themaKeuze: themaKeuze,
+    zetThema: function (keuze) {
+      schrijf(THEMA_KEY, keuze === 'system' ? null : keuze);
+      if (document.startViewTransition) document.startViewTransition(pasThemaToe); else pasThemaToe();
+    },
+    account: account,
+    zetAccount: function (a) { schrijf(ACCOUNT_KEY, a ? JSON.stringify(a) : null); toonAccount(); }
+  };
 
   function icoon(p) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
-  var ZON = icoon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>');
-  var MAAN = icoon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>');
+  var TANDWIEL = icoon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>');
+  var PERSOON = icoon('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
   var MENU = icoon('<path d="M4 8h16M4 16h16"/>');
   var SLUIT = icoon('<path d="M18 6 6 18M6 6l12 12"/>');
 
+  function vertaal(t) { return window.SBVertaal ? window.SBVertaal(t) : t; }
+
+  function toonAccount() {
+    var link = document.getElementById('accountLink');
+    if (!link) return;
+    var a = account();
+    if (a && a.naam) {
+      link.innerHTML = '<span class="avatar" aria-hidden="true"></span>';
+      link.firstChild.textContent = a.naam.trim().charAt(0).toUpperCase();
+      link.href = 'instellingen.html#account';
+      link.setAttribute('aria-label', vertaal('Mijn account'));
+      link.setAttribute('title', a.naam);
+    } else {
+      link.innerHTML = PERSOON;
+      link.href = 'login.html';
+      link.setAttribute('aria-label', vertaal('Inloggen'));
+      link.setAttribute('title', vertaal('Inloggen'));
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    var knop = document.getElementById('themeToggle');
-    function toon() {
-      if (!knop) return;
-      var donker = root.getAttribute('data-theme') === 'dark';
-      knop.innerHTML = donker ? ZON : MAAN;
-      knop.setAttribute('aria-pressed', donker);
-      knop.setAttribute('aria-label', donker ? 'Schakel naar licht thema' : 'Schakel naar donker thema');
-    }
-    function wisselThema() {
-      var nieuw = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', nieuw);
-      try { localStorage.setItem(KEY, nieuw); } catch (e) {}
-      toon();
-    }
-    if (knop) knop.addEventListener('click', function () {
-      if (document.startViewTransition) {
-        document.startViewTransition(wisselThema);
-      } else {
-        wisselThema();
-      }
-    });
-    toon();
+    var instellingen = document.getElementById('settingsLink');
+    if (instellingen) instellingen.innerHTML = TANDWIEL;
+    toonAccount();
+
+    var welkom = document.getElementById('welkom'), a = account();
+    if (welkom && a && a.naam) welkom.textContent = 'Welkom terug, ' + a.naam;
 
     var toggle = document.getElementById('navToggle'), menu = document.getElementById('menu');
     if (toggle && menu) {

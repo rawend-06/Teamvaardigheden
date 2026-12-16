@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instellingen | StudentBuddy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <header class="hero small">
+        <nav class="navbar">
+            <a class="logo" href="index.html">StudentBuddy</a>
+            <div class="nav-links" id="menu"><a href="index.html">Start</a><a href="tips.html">Studietips</a><a href="taken.html">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a></div>
+            <div class="nav-actions">
+                <a class="icon-toggle" id="accountLink" href="login.html" aria-label="Inloggen"></a>
+                <a class="icon-toggle" id="settingsLink" href="instellingen.html" aria-label="Instellingen" title="Instellingen"></a>
+                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"></button>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <p class="eyebrow">Instellingen</p>
+            <h1>Jouw StudentBuddy</h1>
+            <p>Pas het thema, de taal en je account aan.</p>
+        </div>
+    </header>
+    <main>
+        <section class="section" data-reveal>
+            <div class="settings-grid">
+                <div class="content-panel settings-card" id="weergave">
+                    <h2>Weergave</h2>
+                    <p>Kies hoe StudentBuddy eruitziet.</p>
+                    <div class="filters" role="group" aria-label="Thema">
+                        <button class="chip" type="button" data-thema="light">Licht</button>
+                        <button class="chip" type="button" data-thema="dark">Donker</button>
+                        <button class="chip" type="button" data-thema="system">Zoals mijn toestel</button>
+                    </div>
+                </div>
+                <div class="content-panel settings-card" id="taal">
+                    <h2>Taal</h2>
+                    <p>In welke taal wil je de website lezen?</p>
+                    <div class="filters" role="group" aria-label="Taal">
+                        <button class="chip" type="button" data-taal="nl" lang="nl" translate="no">Nederlands</button>
+                        <button class="chip" type="button" data-taal="en" lang="en" translate="no">English</button>
+                        <button class="chip" type="button" data-taal="fr" lang="fr" translate="no">Français</button>
+                    </div>
+                </div>
+                <div class="content-panel settings-card" id="account">
+                    <h2>Account</h2>
+                    <div id="uitgelogd">
+                        <p>Je bent niet ingelogd. Log in om je naam te zien op StudentBuddy.</p>
+                        <a class="btn" href="login.html">Inloggen</a>
+                    </div>
+                    <div id="ingelogd" hidden>
+                        <div class="account-summary">
+                            <span class="avatar" id="accAvatar" aria-hidden="true" translate="no"></span>
+                            <div><strong id="accNaam" translate="no"></strong><span id="accEmail" translate="no"></span></div>
+                        </div>
+                        <form class="form" id="accountForm" novalidate>
+                            <div class="field"><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" aria-describedby="naamErr"><p class="field-error" id="naamErr"></p></div>
+                            <div class="field"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailErr"><p class="field-error" id="emailErr"></p></div>
+                            <div class="btn-row">
+                                <button class="btn" type="submit">Opslaan</button>
+                                <button class="btn ghost" type="button" id="uitloggen">Uitloggen</button>
+                            </div>
+                        </form>
+                        <p class="settings-note" id="accMelding" role="status"></p>
+                    </div>
+                </div>
+                <div class="content-panel settings-card" id="gegevens">
+                    <h2>Gegevens</h2>
+                    <p>Alles wordt alleen in deze browser bewaard. Hier kan je het wissen.</p>
+                    <div class="btn-row">
+                        <button class="btn ghost" type="button" id="wisTaken">Alle taken wissen</button>
+                        <button class="btn ghost" type="button" id="wisPomodoro">Pomodoro-instellingen wissen</button>
+                    </div>
+                    <p class="settings-note" id="gegMelding" role="status"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <a class="logo footer-logo" href="index.html">StudentBuddy</a>
+        <p>&copy; 2026 Team Big-5. Simulatieproject UCLL.</p>
+    </footer>
+    <script src="js/instellingen.js"></script>
+</body>
+</html>

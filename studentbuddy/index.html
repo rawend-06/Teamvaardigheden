@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudentBuddy | Team Big-5</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/i18n.js"></script>
     <script src="js/theme.js"></script>
 </head>
 <body>
@@ -13,7 +14,8 @@
             <a class="logo" href="#home">StudentBuddy</a>
             <div class="nav-links" id="menu"><a href="index.html" class="active">Start</a><a href="tips.html">Studietips</a><a href="taken.html">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a></div>
             <div class="nav-actions">
-                <button class="icon-toggle" id="themeToggle" type="button" aria-label="Wissel tussen licht en donker thema" aria-pressed="false"></button>
+                <a class="icon-toggle" id="accountLink" href="login.html" aria-label="Inloggen"></a>
+                <a class="icon-toggle" id="settingsLink" href="instellingen.html" aria-label="Instellingen" title="Instellingen"></a>
                 <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"></button>
             </div>
         </nav>
@@ -21,7 +23,7 @@
         <div class="hero-content" id="home">
             <div class="hero-grid">
                 <div class="hero-copy">
-                    <p class="eyebrow hero-badge"><span class="status-dot" aria-hidden="true"></span>Voor studenten, door Team Big-5</p>
+                    <p class="eyebrow hero-badge"><span class="status-dot" aria-hidden="true"></span><span id="welkom">Voor studenten, door Team Big-5</span></p>
                     <h1>Studeren met meer <span>overzicht.</span></h1>
                     <p class="hero-lead">StudentBuddy helpt studenten hun studie te organiseren én tijd te maken om te ontspannen.</p>
                     <div class="hero-actions">
