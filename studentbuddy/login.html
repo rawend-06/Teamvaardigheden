@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inloggen | StudentBuddy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/i18n.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+<body>
+    <header class="hero small">
+        <nav class="navbar">
+            <a class="logo" href="index.html">StudentBuddy</a>
+            <div class="nav-links" id="menu"><a href="index.html">Start</a><a href="tips.html">Studietips</a><a href="taken.html">Takenlijst</a><a href="ontspanning.html">Ontspanning</a><a href="pomodoro.html">Pomodoro</a><a href="contact.html">Contact</a></div>
+            <div class="nav-actions">
+                <a class="icon-toggle" id="accountLink" href="login.html" aria-label="Inloggen"></a>
+                <a class="icon-toggle" id="settingsLink" href="instellingen.html" aria-label="Instellingen" title="Instellingen"></a>
+                <button class="icon-toggle nav-toggle" id="navToggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"></button>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <p class="eyebrow">Account</p>
+            <h1>Inloggen</h1>
+            <p>Log in met je naam en e-mailadres. Zo voelt StudentBuddy meteen als jouw plek.</p>
+        </div>
+    </header>
+    <main>
+        <section class="section" data-reveal>
+            <div class="login-grid">
+                <div class="content-panel">
+                    <p class="success" id="ok" role="status" hidden></p>
+                    <form class="form" id="loginForm" novalidate>
+                        <div class="field"><label for="naam">Naam</label><input id="naam" name="naam" type="text" autocomplete="name" aria-describedby="naamErr"><p class="field-error" id="naamErr"></p></div>
+                        <div class="field"><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailErr"><p class="field-error" id="emailErr"></p></div>
+                        <button class="btn" type="submit">Inloggen</button>
+                    </form>
+                </div>
+                <div class="content-panel">
+                    <ul class="login-perks">
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>StudentBuddy begroet je met je naam.</span></li>
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Je gegevens blijven op dit toestel. Er is geen wachtwoord nodig.</span></li>
+                        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Je kan je gegevens altijd aanpassen of uitloggen via de instellingen.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <a class="logo footer-logo" href="index.html">StudentBuddy</a>
+        <p>&copy; 2026 Team Big-5. Simulatieproject UCLL.</p>
+    </footer>
+    <script src="js/login.js"></script>
+</body>
+</html>

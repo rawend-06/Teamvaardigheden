@@ -40,7 +40,7 @@ function meld(tekst) {
   $('melding').textContent = tekst;
   piep();
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification('StudentBuddy', { body: tekst }); } catch (e) {}
+    try { new Notification('StudentBuddy', { body: window.SBVertaal ? SBVertaal(tekst) : tekst }); } catch (e) {}
   }
 }
 function volgende() {
